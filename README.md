@@ -1,26 +1,29 @@
-# strava-to-toggl
+# strava-toggl-sync
 
-A script to check strava for new activities, which are then added as time entries to time-tracking app Toggl
+A small Cloudflare Worker that logs a Toggl Track time entry (project **Fitness**) every time a new activity appears on Strava. Runs free, nothing needs to be running on your own machine.
 
-# Figure out authentication in Strava
+```
+Strava --webhook--> Cloudflare Worker --fetch activity--> Strava API
+                         |
+                         +--check duplicate / create entry--> Toggl Track API
+                         +--token state--> Cloudflare KV
+```
 
-- Find essential credentials
-- Complete initial authorisation
-- Handle token refreshes in main python script
+## Quick start (developers)
+```bash
+npm ci
+npm test
+cp .dev.vars.example .dev.vars   # fill in locally, never commit
+npm run dev
+```
 
-# Figure out authentication in Toggl
+## Docs
+- [docs/PROJECT_SUMMARY.md](docs/PROJECT_SUMMARY.md): purpose, what was achieved, what is in production
+- [docs/MIGRATION.md](docs/MIGRATION.md): move from dashboard-managed to GitHub-managed deploys (do this first)
+- [docs/SETUP.md](docs/SETUP.md): from-scratch setup runbook (disaster recovery)
+- [docs/BACKFILL.md](docs/BACKFILL.md): historical CSV import notes
+- [docs/ROADMAP.md](docs/ROADMAP.md): planned improvements
+- [CLAUDE.md](CLAUDE.md): instructions that Claude Code reads automatically
 
-- Authorise before any data tasks
-
-# Push a test time entry to Toggl
-
-- To test the creation of entries in toggl
-
-# Figure out the Polling methodology
-
-- What time frame to check strava?
-- How many days to back fill
-
-# Schedule future runs
-
-- How will this process work going forward
+## Workflow
+Branch -> change + test -> pull request (CI runs) -> merge to `main` -> auto deploy.

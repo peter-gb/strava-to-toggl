@@ -1,0 +1,23 @@
+# The name MUST match the Worker you already created in the Cloudflare dashboard,
+# otherwise `wrangler deploy` creates a second, separate Worker.
+name = "strava-toggl"
+main = "src/index.js"
+
+compatibility_date = "2026-11-18"
+keep_vars = true   # never let a deploy wipe variables set in the dashboard
+preview_urls = false
+
+
+[observability]
+enabled = true
+
+# Same KV namespace the dashboard Worker already uses (variable name must stay STATE).
+# Find the id: Cloudflare dashboard -> Storage & Databases -> Workers KV -> strava-toggl-state,
+# or run: npx wrangler kv namespace list
+[[kv_namespaces]]
+binding = "STATE"
+id = "06b3e147218e4588856ebaaed9fa4a29"
+
+# Secrets are NOT stored here. They live in Cloudflare (Worker -> Settings -> Variables and Secrets).
+# Names: STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, STRAVA_REFRESH_TOKEN, STRAVA_ATHLETE_ID,
+# STRAVA_VERIFY_TOKEN, WEBHOOK_PATH, TOGGL_API_TOKEN, TOGGL_WORKSPACE_ID, TOGGL_PROJECT_ID
