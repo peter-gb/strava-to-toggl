@@ -2,8 +2,11 @@
 # otherwise `wrangler deploy` creates a second, separate Worker.
 name = "strava-toggl"
 main = "src/index.js"
-compatibility_date = "2026-11-01"
+
+compatibility_date = "2026-11-18"
 keep_vars = true   # never let a deploy wipe variables set in the dashboard
+preview_urls = false
+
 
 [observability]
 enabled = true
