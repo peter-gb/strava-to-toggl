@@ -57,5 +57,7 @@ Toggl entry: project **Fitness**, description = activity type (`Ride`, `Virtual 
 - Prefer simple and robust over clever. No new services or paid tools without asking.
 - Toggl Track is the source of truth for his time analysis. Known data-quality issues in historical Toggl data are listed in `docs/BACKFILL.md`; do not "fix" Toggl data without explicit instruction.
 
-## Roadmap (see docs/ROADMAP.md)
-Tag type-change duplicates in Toggl; daily reconcile job for missed webhooks; optional start/duration change detection via scheduled snapshot comparison; failure alerts.
+## Status (see docs/ROADMAP.md)
+Complete and in production since December 2026; no further development planned. The ideas in
+docs/ROADMAP.md were reviewed and declined: do not propose them unless Peter asks. Expect future
+work to be small fixes only.
